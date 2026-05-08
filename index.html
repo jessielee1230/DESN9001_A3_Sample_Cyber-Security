@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A3 Sample | TrustLoop: Design-led Strategy for Cyber Incident Communication</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --bg-soft: #111827;
+      --card: rgba(255, 255, 255, 0.075);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #b8c2d6;
+      --soft: #dbe6ff;
+      --gold: #f4d58d;
+      --rose: #f5b8c8;
+      --cyan: #9ee7ff;
+      --violet: #c7b7ff;
+      --green: #b8f7d4;
+      --line: rgba(255, 255, 255, 0.16);
+      --shadow: 0 28px 90px rgba(0,0,0,0.45);
+      --radius-xl: 28px;
+      --radius-md: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245,184,200,0.25), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(158,231,255,0.22), transparent 30%),
+        radial-gradient(circle at 55% 48%, rgba(199,183,255,0.18), transparent 34%),
+        linear-gradient(145deg, #07101f 0%, #0b0f1a 45%, #130d1f 100%);
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 82%);
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .page { position: relative; z-index: 1; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 13, 24, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose), var(--gold), var(--cyan));
+      box-shadow: 0 0 28px rgba(244,213,141,.35);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 13px; }
+    .nav-links a { padding: 7px 10px; border-radius: 999px; transition: .2s ease; }
+    .nav-links a:hover { background: rgba(255,255,255,.1); color: var(--text); }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 92px 0 70px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 46px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px;
+      border: 1px solid rgba(244,213,141,.32);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(244,213,141,.08);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 84px);
+      line-height: .95;
+      margin: 0 0 22px;
+      letter-spacing: -0.06em;
+    }
+    .gradient-text {
+      background: linear-gradient(110deg, #fff 0%, var(--rose) 38%, var(--gold) 63%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(18px, 2.2vw, 24px);
+      color: var(--soft);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-weight: 650;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.14); }
+    .btn.primary {
+      border: none;
+      color: #10131f;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      box-shadow: 0 18px 50px rgba(245,184,200,.22);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 560px;
+      border-radius: 40px;
+      padding: 26px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.045)),
+        radial-gradient(circle at 20% 10%, rgba(244,213,141,.22), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(158,231,255,.18), transparent 35%);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -80px auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(245,184,200,.42), transparent 65%);
+      filter: blur(5px);
+    }
+    .map-visual {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .loop-orbit {
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.24);
+      animation: rotate 28s linear infinite;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .node {
+      position: absolute;
+      width: 150px;
+      min-height: 74px;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: rgba(8,13,24,.74);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+      font-size: 13px;
+      color: var(--soft);
+    }
+    .node b { display:block; color: #fff; font-size: 14px; margin-bottom: 4px; }
+    .node.n1 { top: 34px; left: 50%; transform: translateX(-50%); }
+    .node.n2 { right: 24px; top: 38%; }
+    .node.n3 { bottom: 52px; right: 18%; }
+    .node.n4 { bottom: 76px; left: 10%; }
+    .node.n5 { left: 16px; top: 36%; }
+    .centre {
+      width: 260px;
+      min-height: 260px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 26px;
+      background: radial-gradient(circle, rgba(244,213,141,.24), rgba(245,184,200,.12) 45%, rgba(255,255,255,.04) 72%);
+      border: 1px solid rgba(255,255,255,.2);
+      box-shadow: inset 0 0 70px rgba(255,255,255,.06), 0 24px 70px rgba(0,0,0,.28);
+    }
+    .centre strong { display:block; font-size: 30px; line-height: 1.05; letter-spacing: -.04em; }
+    .centre span { color: var(--muted); font-size: 14px; margin-top: 10px; display: block; }
+
+    section { padding: 78px 0; }
+    .section-head { margin-bottom: 30px; max-width: 860px; }
+    .kicker { color: var(--gold); font-size: 13px; font-weight: 760; letter-spacing: .15em; text-transform: uppercase; }
+    h2 {
+      font-size: clamp(30px, 4.2vw, 54px);
+      line-height: 1.04;
+      margin: 9px 0 15px;
+      letter-spacing: -.045em;
+    }
+    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+    .grid { display: grid; gap: 18px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+    .card {
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 60px rgba(0,0,0,.18);
+    }
+    .card.strong { background: var(--card-strong); }
+    .card h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.15; letter-spacing: -.025em; }
+    .card p { margin: 0; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(158,231,255,.1);
+      color: var(--cyan);
+      border: 1px solid rgba(158,231,255,.22);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+    .quote {
+      font-size: clamp(24px, 3.2vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      padding: 36px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(245,184,200,.18), rgba(158,231,255,.10));
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .quote small { display:block; color: var(--muted); margin-top: 14px; font-size: 15px; letter-spacing: 0; line-height: 1.5; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
+    .flow-step {
+      position: relative;
+      padding: 20px 18px;
+      min-height: 150px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+    }
+    .flow-step::after {
+      content: "→";
+      position: absolute;
+      right: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 24px;
+      z-index: 2;
+    }
+    .flow-step:last-child::after { display:none; }
+    .num { color: var(--gold); font-weight: 800; font-size: 13px; margin-bottom: 10px; }
+    .flow-step b { display:block; margin-bottom: 6px; }
+    .flow-step span { color: var(--muted); font-size: 14px; }
+
+    .loop-box {
+      padding: 28px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(244,213,141,.26);
+    }
+    .loop-chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 18px 0;
+    }
+    .loop-chain span {
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(8,13,24,.62);
+      border: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 14px;
+    }
+    .loop-chain em { color: var(--gold); font-style: normal; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+    }
+    th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; }
+    th { color: var(--gold); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.06); }
+    td { color: var(--soft); }
+    tr:last-child td { border-bottom: none; }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid var(--line);
+    }
+    .icon {
+      width: 54px; height: 54px;
+      display: grid; place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(244,213,141,.25), rgba(245,184,200,.16));
+      color: var(--gold);
+      font-size: 24px;
+    }
+    .feature h3 { margin: 0 0 7px; font-size: 20px; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    .slides {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      counter-reset: slide;
+    }
+    .slide-card {
+      counter-increment: slide;
+      min-height: 126px;
+      padding: 17px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--line);
+    }
+    .slide-card::before {
+      content: counter(slide, decimal-leading-zero);
+      display: inline-flex;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .slide-card b { display:block; margin-bottom: 6px; }
+    .slide-card span { color: var(--muted); font-size: 13px; }
+
+    .rubric-meter {
+      display: grid;
+      gap: 14px;
+    }
+    .meter-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 80px;
+      gap: 16px;
+      align-items: center;
+    }
+    .bar { height: 14px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rose), var(--gold), var(--cyan)); }
+    .score { color: var(--gold); font-weight: 800; }
+
+    .warning {
+      border-left: 4px solid var(--rose);
+      background: rgba(245,184,200,.09);
+      padding: 18px 20px;
+      border-radius: 18px;
+      color: var(--soft);
+    }
+    .footer {
+      padding: 54px 0 70px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .footer b { color: var(--text); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid.two, .grid.three, .grid.four, .strategy-grid { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step::after { display: none; }
+      .slides { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hero-card { min-height: 500px; }
+      .nav-links { display:none; }
+      .meter-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(var(--max), calc(100% - 24px)); }
+      section { padding: 56px 0; }
+      .slides { grid-template-columns: 1fr; }
+      .node { width: 128px; font-size: 12px; }
+      .centre { width: 220px; min-height: 220px; }
+      .hero-card { padding: 18px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .nav { display: none; }
+      .card, .hero-card, .quote, .feature, .slide-card, table { box-shadow: none; break-inside: avoid; }
+      section { padding: 28px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand"><span class="brand-mark"></span><span>A3 Sample · TrustLoop</span></a>
+        <div class="nav-links">
+          <a href="#brief">Brief</a>
+          <a href="#system">System</a>
+          <a href="#research">Research</a>
+          <a href="#strategy">Strategy</a>
+          <a href="#deck">Deck</a>
+          <a href="#rubric">Rubric</a>
+        </div>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">DESN9001 · Assignment 3 Sample</div>
+          <h1><span class="gradient-text">TrustLoop</span><br/>Designing Cyber Trust in Digital Learning</h1>
+          <p class="lead">A sample (❌NOT rules of Thumbs‼️) design-led strategy showing how a third-party Canvas cyber incident can become a rigorous A3 project: from system map >>> causal loop >>> case study synthesis >>> organisational intervention.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#strategy">View sample strategy</a>
+            <a class="btn" target="_blank" href="https://www.sydney.edu.au/news-opinion/news/2026/05/06/notification-third-party-cyber-incident-canvas.html">View USYD Notification</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="System loop visualisation">
+          <div class="map-visual">
+            <div class="loop-orbit"></div>
+
+                         <div class="node n1"><b>Cyber incident</b>Third-party platform risk becomes visible.</div>
+                <br>
+                 <br>
+                  <br>
+                   <br>
+                    <br>
+                     <br>
+            <div class="centre"><div><strong>Trust<br/>Loop</strong><span> <br> Risk communication → <br> user action → <br> institutional trust</span></div></div>
+            <div class="node n2"><b>Student concern</b>Uncertainty increases demand for clarity.</div>
+            <div class="node n3"><b>Communication</b>Updates shape perceived accountability.</div>
+            <div class="node n4"><b>User action</b>Safe behaviour reduces phishing vulnerability.</div>
+            <div class="node n5"><b>Trust level</b>Confidence affects future compliance.</div>
+ <br>
+ <br>
+  <br>
+ <br>
+  <br>
+   <br>
+ <br>
+            Jessie Li - May 8, 2026 <br> 
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="brief">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">01 · From news to design brief</div>
+            <h2>This is not a brief yet. It is a system trigger.</h2>
+            <p>The University of Sydney Canvas cyber incident notification is a useful real-world starting point, but Assignment 3 requires students to transform it into a focused design-led strategy.</p>
+          </div>
+
+          <div class="grid three">
+            <div class="card">
+              <span class="pill">Not enough</span>
+              <h3>Incident</h3>
+              <p>“Canvas had a third-party cyber incident.” This is a factual event, but it is not yet a design problem.</p>
+            </div>
+            <div class="card strong">
+              <span class="pill">Better</span>
+              <h3>Problem context</h3>
+              <p>Students may face uncertainty around privacy, phishing, trust, and what action they should take.</p>
+            </div>
+            <div class="card">
+              <span class="pill">A3-ready</span>
+              <h3>Design opportunity</h3>
+              <p>How can a university design communication and behaviour-change systems that reduce risk while maintaining trust?</p>
+            </div>
+          </div>
+
+          <div style="height:24px"></div>
+          <div class="quote">
+            Do not design for the incident. Design for the loop that keeps making the incident harmful.
+            <small>In this sample, the deeper issue is not only cybersecurity. It is the relationship between third-party platform dependency, institutional accountability, student behaviour, and trust.</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="system">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">02 · Broader system</div>
+            <h2>System: Cybersecurity Trust in Digital Learning Platforms</h2>
+            <p>This project examines how universities, third-party EdTech vendors, students, staff, legal obligations, and phishing risks interact after a cyber incident.</p>
+          </div>
+
+          <div class="grid two">
+            <div class="card strong">
+              <h3>System boundary</h3>
+              <p>The scope is not “all cybersecurity”. The boundary is university digital learning systems during and after third-party cyber incidents, especially communication, trust, and user action.</p>
+            </div>
+            <div class="card strong">
+              <h3>Strategic importance</h3>
+              <p>Universities increasingly depend on external platforms. When incidents happen, students often judge the university, even if the breach originated elsewhere.</p>
+            </div>
+          </div>
+
+          <div style="height:22px"></div>
+          <table>
+            <thead>
+              <tr><th>PESTLE dimension</th><th>What to analyse</th><th>Possible design relevance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Political</td><td>University governance, accountability, public-sector coordination.</td><td>Who is responsible for communicating risk?</td></tr>
+              <tr><td>Economic</td><td>Cost of breach response, vendor dependency, service disruption.</td><td>How does poor communication create operational cost?</td></tr>
+              <tr><td>Social</td><td>Student anxiety, trust, digital literacy, international student vulnerability.</td><td>How do different students understand and respond to risk?</td></tr>
+              <tr><td>Technological</td><td>Canvas infrastructure, third-party platform risk, phishing detection.</td><td>How can tools make safe behaviour easier?</td></tr>
+              <tr><td>Legal</td><td>Privacy law, data breach notification, duty of care.</td><td>How can legal accuracy and plain language work together?</td></tr>
+              <tr><td>Environmental</td><td>Less central; could relate to resilient digital infrastructure.</td><td>Use carefully. Avoid forcing this dimension if evidence is weak.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">03 · Selected causal loop</div>
+            <h2>The Trust–Communication–Risk Loop</h2>
+            <p>A strong Assignment 3 project should identify one important loop from the group’s system map and use it to justify the intervention.</p>
+          </div>
+
+          <div class="loop-box">
+            <h3>Loop A · Trust–Communication–Risk Loop</h3>
+            <div class="loop-chain">
+              <span>Cyber incident visibility increases</span><em>→</em>
+              <span>Student concern increases</span><em>→</em>
+              <span>Demand for clear communication increases</span><em>→</em>
+              <span>Institutional communication pressure increases</span><em>→</em>
+              <span>Communication quality affects trust level</span><em>→</em>
+              <span>Trust affects compliance with safety guidance</span><em>→</em>
+              <span>Compliance affects phishing vulnerability</span><em>→</em>
+              <span>Incident impact affects future trust</span>
+            </div>
+            <p><strong>Core tension:</strong> The university needs to communicate quickly, accurately, and calmly. Too little information creates distrust. Too much technical or alarming information creates confusion. Delayed communication increases behavioural risk.</p>
+          </div>
+
+          <div style="height:22px"></div>
+          <div class="grid three">
+            <div class="card">
+              <h3>Not a chain</h3>
+              <p>The loop returns to trust, which then affects future student behaviour. This is what makes it systemic rather than linear.</p>
+            </div>
+            <div class="card">
+              <h3>Not just awareness</h3>
+              <p>The issue is not simply whether students know cyber safety tips. It is whether communication leads to timely, safe, confident action.</p>
+            </div>
+            <div class="card">
+              <h3>Leverage point</h3>
+              <p>The leverage point is the translation layer between institutional risk knowledge and student-facing action.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="research">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">04 · Research and case study synthesis</div>
+            <h2>Use case studies to derive design principles, not just examples.</h2>
+            <p>The group should compare relevant cases and synthesise insights that directly inform the strategy.</p>
+          </div>
+
+          <div class="grid three">
+            <div class="card strong">
+              <span class="pill">Case type 1</span>
+              <h3>University breach response</h3>
+              <p>Study how universities explain uncertainty, accountability, and student protection after cyber incidents.</p>
+            </div>
+            <div class="card strong">
+              <span class="pill">Case type 2</span>
+              <h3>Cyber awareness campaign</h3>
+              <p>Study how public agencies translate complex cyber advice into simple, actionable behaviours.</p>
+            </div>
+            <div class="card strong">
+              <span class="pill">Case type 3</span>
+              <h3>Behavioural security nudges</h3>
+              <p>Study phishing warnings, reporting buttons, micro-learning, and interface prompts that change user behaviour.</p>
+            </div>
+          </div>
+
+          <div style="height:22px"></div>
+          <table>
+            <thead>
+              <tr><th>Cross-case insight</th><th>Meaning for this project</th><th>Design principle</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Users need uncertainty to be named, not hidden.</td><td>Students can tolerate incomplete information if updates are honest and scheduled.</td><td>Make uncertainty visible and time-bound.</td></tr>
+              <tr><td>Risk advice fails when it is too technical.</td><td>Cybersecurity language needs translation into student actions.</td><td>Turn risk into plain-language checklists.</td></tr>
+              <tr><td>Trust is built through visible accountability.</td><td>Students need to see who is responsible, what is being done, and when updates will arrive.</td><td>Show process, responsibility, and next steps.</td></tr>
+              <tr><td>Behaviour change needs timely prompts.</td><td>Generic awareness campaigns are weaker than contextual nudges during high-risk moments.</td><td>Place guidance where risky behaviour happens.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">05 · Organisation and opportunity</div>
+            <h2>Recommended organisation: University of Sydney</h2>
+            <p>USYD is a strong organisation choice because it sits between the third-party provider, affected users, legal obligations, and institutional trust.</p>
+          </div>
+
+          <div class="grid two">
+            <div class="card strong">
+              <h3>Problem statement</h3>
+              <p>After a third-party platform cyber incident, students may receive formal institutional updates but still not understand what happened, what personal risk they face, or what actions they should take. This gap between institutional communication and safe user behaviour can increase phishing vulnerability and weaken trust in digital learning systems.</p>
+            </div>
+            <div class="card strong">
+              <h3>HMW statement</h3>
+              <p><strong>How might we help university students understand and act on third-party cyber incident updates, while reducing phishing vulnerability and maintaining trust in digital learning platforms?</strong></p>
+            </div>
+          </div>
+
+          <div style="height:22px"></div>
+          <div class="warning">
+            <strong>High-scoring framing:</strong> The cyber incident is not only a technical failure. It reveals a system tension between third-party platform dependency, institutional accountability, student trust, and safe digital behaviour.
+          </div>
+        </div>
+      </section>
+
+      <section id="strategy">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">06 · Design-led strategy</div>
+            <h2>TrustLoop: A communication and action system for cyber incidents</h2>
+            <p>TrustLoop is not a new cybersecurity product. It is a design-led communication system that translates uncertain cyber incidents into clear, timely, and actionable student experiences.</p>
+
+
+<p> ‼️ Note: This strategy is SAMPLE ONLY - conservative and conventional strictly following rules with button-down approach. Please spark your creactivity in your own A3 🔥</p>
+
+          </div>
+
+          <div class="strategy-grid">
+            <div class="feature">
+              <div class="icon">01</div>
+              <div>
+                <h3>Student-facing Incident Status Page</h3>
+                <p>A plain-language page showing what happened, what is known, what is unknown, what students should do now, and when the next update will arrive.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">02</div>
+              <div>
+                <h3>Personalised Action Checklist</h3>
+                <p>Guidance tailored for domestic students, international students, teaching staff, and administrative staff, so each group knows what action is relevant to them.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">03</div>
+              <div>
+                <h3>Phishing Micro-learning Nudges</h3>
+                <p>Short, contextual learning moments inside Canvas or the student portal: examples of suspicious emails, quick quizzes, and a visible reporting pathway.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <div class="icon">04</div>
+              <div>
+                <h3>Internal Communication Playbook</h3>
+                <p>Reusable templates, tone-of-voice guidance, escalation pathways, multilingual principles, and FAQs for staff responding to student concerns.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:26px"></div>
+          <div class="quote">
+            TrustLoop uses service design, information design, and behavioural design to reduce the gap between institutional risk awareness and student action.
+            <small>This is what makes the proposal strategic: it changes how the organisation responds, communicates, and supports safe behaviour over time.</small>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">07 · Implementation and value</div>
+            <h2>Make the strategy believable inside the organisation.</h2>
+            <p>A strong proposal explains not only what should be designed, but how it could be implemented and measured.</p>
+          </div>
+
+          <div class="flow">
+            <div class="flow-step"><div class="num">Phase 1</div><b>Audit</b><span>Review current cyber incident communication and student support channels.</span></div>
+            <div class="flow-step"><div class="num">Phase 2</div><b>Co-design</b><span>Create message templates and checklists with student support, IT, legal, and communications teams.</span></div>
+            <div class="flow-step"><div class="num">Phase 3</div><b>Prototype</b><span>Build a status page, checklist, and micro-learning prototype.</span></div>
+            <div class="flow-step"><div class="num">Phase 4</div><b>Pilot</b><span>Test with one faculty or selected student group before wider rollout.</span></div>
+            <div class="flow-step"><div class="num">Phase 5</div><b>Scale</b><span>Embed into university incident response and digital learning governance.</span></div>
+          </div>
+
+          <div style="height:24px"></div>
+          <div class="grid three">
+            <div class="card">
+              <h3>Value for students</h3>
+              <p>Less confusion, clearer actions, improved confidence, and better phishing protection.</p>
+            </div>
+            <div class="card">
+              <h3>Value for organisation</h3>
+              <p>Reduced enquiry load, stronger trust, clearer accountability, and more consistent incident response.</p>
+            </div>
+            <div class="card">
+              <h3>Value for system</h3>
+              <p>A reusable model for cyber incident communication across digital learning platforms and higher education contexts.</p>
+            </div>
+          </div>
+
+          <div style="height:22px"></div>
+          <table>
+            <thead>
+              <tr><th>Success metric</th><th>What it shows</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Student comprehension rate</td><td>Whether students understand what happened and what to do.</td></tr>
+              <tr><td>Checklist completion rate</td><td>Whether communication leads to protective action.</td></tr>
+              <tr><td>Phishing report rate</td><td>Whether students can identify and report suspicious messages.</td></tr>
+              <tr><td>Student trust pulse survey</td><td>Whether institutional confidence is maintained after the incident.</td></tr>
+              <tr><td>Support enquiry volume</td><td>Whether clearer communication reduces repetitive confusion.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="deck">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">08 · Suggested extended deck</div>
+            <h2>30–50 page slide deck structure</h2>
+            <p>The extended deck should document the whole design argument. It should feel like a strategy narrative, not a collection of disconnected research slides.</p>
+          </div>
+
+          <div class="slides">
+            <div class="slide-card"><b>Title</b><span>TrustLoop: Design-led cyber incident communication.</span></div>
+            <div class="slide-card"><b>Trigger</b><span>Canvas cyber incident as real-world context.</span></div>
+            <div class="slide-card"><b>System boundary</b><span>Digital learning, third-party risk, trust.</span></div>
+            <div class="slide-card"><b>Stakeholders</b><span>Students, staff, university, Canvas, regulators.</span></div>
+            <div class="slide-card"><b>PESTLE summary</b><span>Political, social, technological, legal emphasis.</span></div>
+            <div class="slide-card"><b>System map</b><span>Show the broader map from Task 2.</span></div>
+            <div class="slide-card"><b>Causal loop</b><span>Trust–communication–risk loop.</span></div>
+            <div class="slide-card"><b>Key tension</b><span>Speed, clarity, legal accuracy, calmness.</span></div>
+            <div class="slide-card"><b>Research questions</b><span>What makes incident communication effective?</span></div>
+            <div class="slide-card"><b>Case study 1</b><span>University breach response.</span></div>
+            <div class="slide-card"><b>Case study 2</b><span>Public cyber awareness campaign.</span></div>
+            <div class="slide-card"><b>Case study 3</b><span>Behavioural phishing intervention.</span></div>
+            <div class="slide-card"><b>Cross-case synthesis</b><span>Compare patterns across cases.</span></div>
+            <div class="slide-card"><b>Design principles</b><span>Plain language, visible accountability, timely nudges.</span></div>
+            <div class="slide-card"><b>Organisation</b><span>Why USYD is the intervention site.</span></div>
+            <div class="slide-card"><b>Current gap</b><span>Formal update does not equal safe action.</span></div>
+            <div class="slide-card"><b>User groups</b><span>Different risk needs across student and staff groups.</span></div>
+            <div class="slide-card"><b>Problem statement</b><span>Communication-action gap.</span></div>
+            <div class="slide-card"><b>HMW</b><span>Help students understand, act, and trust.</span></div>
+            <div class="slide-card"><b>Strategy overview</b><span>TrustLoop as system intervention.</span></div>
+            <div class="slide-card"><b>Component 1</b><span>Incident status page.</span></div>
+            <div class="slide-card"><b>Component 2</b><span>Personalised checklist.</span></div>
+            <div class="slide-card"><b>Component 3</b><span>Phishing micro-learning.</span></div>
+            <div class="slide-card"><b>Component 4</b><span>Staff playbook.</span></div>
+            <div class="slide-card"><b>User journey</b><span>Before and after TrustLoop.</span></div>
+            <div class="slide-card"><b>Service blueprint</b><span>Frontstage and backstage response.</span></div>
+            <div class="slide-card"><b>Implementation</b><span>Audit, co-design, prototype, pilot, scale.</span></div>
+            <div class="slide-card"><b>Value</b><span>People, organisation, system.</span></div>
+            <div class="slide-card"><b>Metrics</b><span>Trust, comprehension, action, reporting.</span></div>
+            <div class="slide-card"><b>Closing</b><span>Design the loop, not only the incident.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">09 · 10-minute oral presentation</div>
+            <h2>Speak the project as one clear argument.</h2>
+            <p>The pitch should move from system to strategy quickly. Do not spend most of the time describing the incident.</p>
+          </div>
+
+          <table>
+            <thead><tr><th>Time</th><th>What to say</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>0:00–1:00</td><td>Open with the Canvas incident as a trust problem, not only a cyber problem.</td><td>Set the stakes.</td></tr>
+              <tr><td>1:00–2:30</td><td>Explain the broader system and selected causal loop.</td><td>Show system thinking.</td></tr>
+              <tr><td>2:30–4:00</td><td>Present case study synthesis and design principles.</td><td>Show research depth.</td></tr>
+              <tr><td>4:00–5:00</td><td>Introduce USYD as the organisation and define the opportunity.</td><td>Show organisational fit.</td></tr>
+              <tr><td>5:00–8:30</td><td>Explain TrustLoop and its four components.</td><td>Show strategy.</td></tr>
+              <tr><td>8:30–9:30</td><td>Discuss implementation and value creation.</td><td>Show feasibility.</td></tr>
+              <tr><td>9:30–10:00</td><td>Close with the core strategic insight.</td><td>Make the argument memorable.</td></tr>
+            </tbody>
+          </table>
+
+          <div style="height:22px"></div>
+          <div class="quote">
+            When a cyber incident happens in a university system, the problem is not only whether data has been exposed. The deeper design problem is whether students understand the risk, know what to do, and still trust the institution guiding them.
+          </div>
+        </div>
+      </section>
+
+      <section id="rubric">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">10 · Rubric alignment</div>
+            <h2>How this sample aims for a high mark</h2>
+            <p>Use the rubric as a design checklist. A beautiful deck without system logic will not be enough.</p>
+          </div>
+
+          <div class="card strong">
+            <div class="rubric-meter">
+              <div class="meter-row"><div>System understanding and framing</div><div class="bar"><div class="fill" style="width:92%"></div></div><div class="score">/5</div></div>
+              <div class="meter-row"><div>Research, analysis and synthesis</div><div class="bar"><div class="fill" style="width:88%"></div></div><div class="score">/10</div></div>
+              <div class="meter-row"><div>Design-led strategy</div><div class="bar"><div class="fill" style="width:90%"></div></div><div class="score">/15</div></div>
+              <div class="meter-row"><div>Communication and documentation</div><div class="bar"><div class="fill" style="width:92%"></div></div><div class="score">/5</div></div>
+              <div class="meter-row"><div>Pitch</div><div class="bar"><div class="fill" style="width:88%"></div></div><div class="score">/5</div></div>
+            </div>
+          </div>
+
+          <div style="height:22px"></div>
+          <div class="grid two">
+            <div class="card">
+              <h3>What makes it strong</h3>
+              <p>It starts from a real incident but does not stay at the event level. It identifies a causal loop, uses research synthesis, selects a relevant organisation, and proposes an implementable design-led strategy.</p>
+            </div>
+            <div class="card">
+              <h3>What students must avoid</h3>
+              <p>Do not only design an awareness poster, app, or generic campaign. Do not describe cyber risk without showing the system dynamic. Do not list case studies without synthesising lessons.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">11 · Final sample answer</div>
+            <h2>One-paragraph HD-level summary</h2>
+          </div>
+          <div class="quote">
+            TrustLoop is a design-led strategy for the University of Sydney to improve cyber incident communication after third-party digital learning platform breaches. Building on the Trust–Communication–Risk loop, the strategy addresses the gap between institutional risk awareness and student action. It combines a student-facing incident status page, personalised action checklist, phishing micro-learning nudges, and an internal communication playbook. The proposal creates value by reducing confusion, improving safe behaviour, supporting institutional accountability, and strengthening trust in digital learning systems.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p><b>DESN9001 Assignment 3 Sample</b><br/> ‼️ Use this as a REFERNCE structure ❌ NOT as a copyable final submission!!! <br> 
+          I want to see more of your own Creativity (think out of the box) and insightful human judgement.<br> 
+          The strongest projects will adapt the logic to their own system map, causal loop, organisation, research evidence, and design strategy.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
